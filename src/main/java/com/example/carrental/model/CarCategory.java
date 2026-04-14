@@ -1,21 +1,16 @@
 package com.example.carrental.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "car_categories")
 public class CarCategory {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
-    private String description;
 
     public CarCategory() {}
-
-    public CarCategory(Long id, String name, String description) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-    }
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getName() { return name; }
-    public String getDescription() { return description; }
 }

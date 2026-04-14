@@ -1,7 +1,15 @@
 package com.example.carrental.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "locations")
 public class Location {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String city;
     private String address;
 
@@ -13,9 +21,13 @@ public class Location {
         this.address = address;
     }
 
+    // --- GETTERS ---
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
     public String getCity() { return city; }
     public String getAddress() { return address; }
+
+    // --- SETTERS ---
+    public void setId(Long id) { this.id = id; }
+    public void setCity(String city) { this.city = city; }
+    public void setAddress(String address) { this.address = address; }
 }

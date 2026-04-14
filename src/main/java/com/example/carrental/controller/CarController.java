@@ -1,6 +1,9 @@
 package com.example.carrental.controller;
 
 import com.example.carrental.model.Car;
+import com.example.carrental.model.Rental;
+import com.example.carrental.service.CarService;
+import com.example.carrental.service.RentalService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,43 +13,26 @@ import java.util.List;
 @RequestMapping("/cars")
 public class CarController {
 
+    private final CarService carService;
+    private final RentalService rentalService;
+
+    public CarController(CarService carService, RentalService rentalService) {
+        this.carService = carService;
+        this.rentalService = rentalService;
+    }
+
     @PostMapping
-    public ResponseEntity<Car> create() {
-        return ResponseEntity.ok(
-                new Car(1L, "BMW", "X5", 2020, "AA1234BB")
-        );
+    public ResponseEntity<Car> create(@RequestBody Car car) {
+        return ResponseEntity.ok(carService.save(car));
     }
 
     @GetMapping
     public ResponseEntity<List<Car>> getAll() {
-        return ResponseEntity.ok(List.of(
-                new Car(1L, "BMW", "X5", 2020, "AA1234BB")
-        ));
+        return ResponseEntity.ok(carService.getAll());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Car> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(
-                new Car(id, "Audi", "A6", 2019, "BB5678CC")
-        );
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Car> update(@PathVariable Long id) {
-        return ResponseEntity.ok(
-                new Car(id, "UpdatedBrand", "UpdatedModel", 2023, "UPD123")
-        );
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> delete(@PathVariable Long id) {
-        return ResponseEntity.ok("Deleted car " + id);
-    }
-
-    @GetMapping("/location/{locationId}")
-    public ResponseEntity<Car> getByLocation(@PathVariable Long locationId) {
-        return ResponseEntity.ok(
-                new Car(1L, "Toyota", "Camry", 2021, "CC1111DD")
-        );
+    @GetMapping("/{id}/rentals")
+    public ResponseEntity<List<Rental>> getCarRentals(@PathVariable Long id) {
+        return ResponseEntity.ok(rentalService.getByCarId(id));
     }
 }

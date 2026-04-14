@@ -1,39 +1,40 @@
 package com.example.carrental.controller;
 
 import com.example.carrental.model.Rental;
+import com.example.carrental.service.RentalService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @RequestMapping("/rentals")
 public class RentalController {
 
+    private final RentalService service;
+
+    public RentalController(RentalService service) {
+        this.service = service;
+    }
+
     @PostMapping
-    public ResponseEntity<Rental> create() {
-        return ResponseEntity.ok(
-                new Rental(1L, LocalDate.now(), LocalDate.now().plusDays(5), "ACTIVE")
-        );
+    public ResponseEntity<Rental> create(@RequestBody Rental rental) {
+        return ResponseEntity.ok(service.save(rental));
     }
 
     @GetMapping
     public ResponseEntity<List<Rental>> getAll() {
-        return ResponseEntity.ok(List.of(
-                new Rental(1L, LocalDate.now(), LocalDate.now().plusDays(5), "ACTIVE")
-        ));
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Rental> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(
-                new Rental(id, LocalDate.now(), LocalDate.now().plusDays(3), "DONE")
-        );
+        return ResponseEntity.ok(service.getById(id));
     }
 
-    @GetMapping("/active")
-    public ResponseEntity<String> active() {
-        return ResponseEntity.ok("Active rentals OK");
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.ok().build();
     }
 }
