@@ -1,6 +1,7 @@
 package com.example.carrental.controller;
 
-import com.example.carrental.model.Location;
+import com.example.carrental.dto.LocationDTO;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,28 +12,45 @@ import java.util.List;
 public class LocationController {
 
     @PostMapping
-    public ResponseEntity<Location> create() {
-        return ResponseEntity.ok(
-                new Location(1L, "Kyiv", "Center")
-        );
+    public ResponseEntity<LocationDTO> create(@Valid @RequestBody LocationDTO dto) {
+        dto.setId(1L);
+        return ResponseEntity.ok(dto);
     }
 
     @GetMapping
-    public ResponseEntity<List<Location>> getAll() {
-        return ResponseEntity.ok(List.of(
-                new Location(1L, "Kyiv", "Center")
-        ));
+    public ResponseEntity<List<LocationDTO>> getAll() {
+        LocationDTO location = new LocationDTO();
+        location.setId(1L);
+        location.setCity("Kyiv");
+        location.setAddress("Center");
+
+        return ResponseEntity.ok(List.of(location));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Location> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(
-                new Location(id, "Lviv", "Street 1")
-        );
+    public ResponseEntity<LocationDTO> getById(@PathVariable Long id) {
+        LocationDTO location = new LocationDTO();
+        location.setId(id);
+        location.setCity("Lviv");
+        location.setAddress("Street 1");
+
+        return ResponseEntity.ok(location);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<LocationDTO> update(@PathVariable Long id,
+                                              @Valid @RequestBody LocationDTO dto) {
+        dto.setId(id);
+        return ResponseEntity.ok(dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> delete(@PathVariable Long id) {
+        return ResponseEntity.ok("Location deleted with id: " + id);
     }
 
     @GetMapping("/{id}/cars")
-    public ResponseEntity<String> cars() {
-        return ResponseEntity.ok("Cars in location");
+    public ResponseEntity<String> getCarsByLocation(@PathVariable Long id) {
+        return ResponseEntity.ok("Cars in location with id: " + id);
     }
 }

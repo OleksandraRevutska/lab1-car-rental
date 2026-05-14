@@ -1,40 +1,65 @@
 package com.example.carrental.controller;
 
-import com.example.carrental.model.Rental;
-import com.example.carrental.service.RentalService;
+import com.example.carrental.dto.RentalDTO;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @RequestMapping("/rentals")
 public class RentalController {
 
-    private final RentalService service;
-
-    public RentalController(RentalService service) {
-        this.service = service;
-    }
-
     @PostMapping
-    public ResponseEntity<Rental> create(@RequestBody Rental rental) {
-        return ResponseEntity.ok(service.save(rental));
+    public ResponseEntity<RentalDTO> create(@Valid @RequestBody RentalDTO dto) {
+        dto.setId(1L);
+        return ResponseEntity.ok(dto);
     }
 
     @GetMapping
-    public ResponseEntity<List<Rental>> getAll() {
-        return ResponseEntity.ok(service.getAll());
+    public ResponseEntity<List<RentalDTO>> getAll() {
+        RentalDTO rental = new RentalDTO();
+        rental.setId(1L);
+        rental.setStartDate(LocalDate.now());
+        rental.setEndDate(LocalDate.now().plusDays(7));
+        rental.setStatus("ACTIVE");
+        rental.setCustomerId(1L);
+        rental.setCarId(1L);
+        rental.setLocationId(1L);
+
+        return ResponseEntity.ok(List.of(rental));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Rental> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.getById(id));
+    public ResponseEntity<RentalDTO> getById(@PathVariable Long id) {
+        RentalDTO rental = new RentalDTO();
+        rental.setId(id);
+        rental.setStartDate(LocalDate.now());
+        rental.setEndDate(LocalDate.now().plusDays(7));
+        rental.setStatus("ACTIVE");
+        rental.setCustomerId(1L);
+        rental.setCarId(1L);
+        rental.setLocationId(1L);
+
+        return ResponseEntity.ok(rental);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<RentalDTO> update(@PathVariable Long id,
+                                            @Valid @RequestBody RentalDTO dto) {
+        dto.setId(id);
+        return ResponseEntity.ok(dto);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        service.delete(id);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<String> delete(@PathVariable Long id) {
+        return ResponseEntity.ok("Rental completed with id: " + id);
+    }
+
+    @GetMapping("/active")
+    public ResponseEntity<String> getActiveRentals() {
+        return ResponseEntity.ok("Active rentals");
     }
 }

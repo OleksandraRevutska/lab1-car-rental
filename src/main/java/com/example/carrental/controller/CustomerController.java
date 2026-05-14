@@ -1,9 +1,7 @@
 package com.example.carrental.controller;
 
-import com.example.carrental.model.Customer;
-import com.example.carrental.model.Rental;
-import com.example.carrental.service.CustomerService;
-import com.example.carrental.service.RentalService;
+import com.example.carrental.dto.CustomerDTO;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,31 +11,50 @@ import java.util.List;
 @RequestMapping("/customers")
 public class CustomerController {
 
-    private final CustomerService customerService;
-    private final RentalService rentalService;
-
-    public CustomerController(CustomerService customerService, RentalService rentalService) {
-        this.customerService = customerService;
-        this.rentalService = rentalService;
-    }
-
     @PostMapping
-    public ResponseEntity<Customer> create(@RequestBody Customer customer) {
-        return ResponseEntity.ok(customerService.save(customer));
+    public ResponseEntity<CustomerDTO> create(@Valid @RequestBody CustomerDTO dto) {
+        dto.setId(1L);
+        return ResponseEntity.ok(dto);
     }
 
     @GetMapping
-    public ResponseEntity<List<Customer>> getAll() {
-        return ResponseEntity.ok(customerService.getAll());
+    public ResponseEntity<List<CustomerDTO>> getAll() {
+        CustomerDTO customer = new CustomerDTO();
+        customer.setId(1L);
+        customer.setFirstName("Anna");
+        customer.setLastName("Ivanova");
+        customer.setEmail("anna@gmail.com");
+        customer.setPhone("123456789");
+
+        return ResponseEntity.ok(List.of(customer));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Customer> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(customerService.getById(id));
+    public ResponseEntity<CustomerDTO> getById(@PathVariable Long id) {
+        CustomerDTO customer = new CustomerDTO();
+        customer.setId(id);
+        customer.setFirstName("Anna");
+        customer.setLastName("Ivanova");
+        customer.setEmail("anna@gmail.com");
+        customer.setPhone("123456789");
+
+        return ResponseEntity.ok(customer);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<CustomerDTO> update(@PathVariable Long id,
+                                              @Valid @RequestBody CustomerDTO dto) {
+        dto.setId(id);
+        return ResponseEntity.ok(dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> delete(@PathVariable Long id) {
+        return ResponseEntity.ok("Customer deleted with id: " + id);
     }
 
     @GetMapping("/{id}/rentals")
-    public ResponseEntity<List<Rental>> getCustomerRentals(@PathVariable Long id) {
-        return ResponseEntity.ok(rentalService.getByCustomerId(id));
+    public ResponseEntity<String> getRentals(@PathVariable Long id) {
+        return ResponseEntity.ok("Rentals for customer with id: " + id);
     }
 }
